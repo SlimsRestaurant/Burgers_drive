@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1" />
+		<title>Burgers Drive</title>
+		<style>
+			:root {
+				--target-width: 1080px;
+				--target-height: 1920px;
+			}
+
+			html, body {
+				margin: 0;
+				width: 100%;
+				height: 100%;
+				background: #000;
+				overflow: hidden;
+			}
+
+			#image {
+				width: 100vw;
+				height: 100vh;
+				object-fit: cover;
+				display: block;
+			}
+
+			#status {
+				position: fixed;
+				left: 12px;
+				bottom: 12px;
+				color: #fff;
+				font-family: Arial, sans-serif;
+				font-size: 14px;
+				background: rgba(0, 0, 0, 0.55);
+				padding: 6px 10px;
+				border-radius: 6px;
+			}
+		</style>
+	</head>
+	<body>
+		<img id="image" alt="Menu image" />
+		<div id="status">Loading images...</div>
+
+		<script>
+			const statusEl = document.getElementById('status');
+			const imgEl = document.getElementById('image');
+			const imageExts = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'svg'];
+			const rootPath = './';
+
+			function isImageFile(name) {
+				const lower = name.toLowerCase();
+				return imageExts.some(ext => lower.endsWith('.' + ext));
+			}
+
+
+
+			async function init() {
+				imgEl.src = 'Burgers.jpg';
+				statusEl.textContent = 'Burgers.jpg';
+			}
+
+			init();
+		</script>
+	</body>
+</html>
